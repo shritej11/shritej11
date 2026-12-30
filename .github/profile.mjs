@@ -49,3 +49,32 @@ save('stack',244,groups.map(([title,...names],i)=>{
  return txt(28,y,16,title,violet,700)+names.map((n,j)=>icon(n,168+j*172,y-21,28)+txt(211+j*172,y,14,labels[k++])).join('')
 }).join(''))
 save('wave',64,`<style>@keyframes drift{to{transform:translateX(-430px)}}</style><g style="animation:drift 12s linear infinite">${[0,1,2].map(i=>`<path d="M0 ${23+i*8} ${ 'q107 -32 215 0 t215 0 '.repeat(3)}" stroke="url(#line)" stroke-width="3" opacity="${1-i*.3}" fill="none"/>`).join('')}</g>`)
+
+function glow(height, radius, delay) {
+  return `<defs>
+    <clipPath id="panel"><rect x="1" y="1" width="858" height="${height-2}" rx="${radius}"/></clipPath>
+    <radialGradient id="iris"><stop stop-color="#863dff" stop-opacity=".56"/><stop offset="1" stop-color="#5222ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="azure"><stop stop-color="#197cff" stop-opacity=".48"/><stop offset="1" stop-color="#274eff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    @keyframes violetDrift {to {transform:translate(355px,-14px)}}
+    @keyframes blueDrift {to {transform:translate(-310px,10px)}}
+    @media (prefers-reduced-motion:no-preference) {
+      .iris {animation:violetDrift 10s ease-in-out -${delay}s infinite alternate}
+      .azure {animation:blueDrift 13s ease-in-out -${delay+2}s infinite alternate}
+    }
+  </style>
+  <g clip-path="url(#panel)">
+    <ellipse class="iris" cx="82" cy="${height+12}" rx="360" ry="${height*.85}" fill="url(#iris)"/>
+    <ellipse class="azure" cx="760" cy="-10" rx="324" ry="${height*.84}" fill="url(#azure)"/>
+    <ellipse class="azure" cx="815" cy="${height+18}" rx="270" ry="${height*.6}" fill="url(#iris)" opacity=".6"/>
+  </g>`
+}
+for (const [name,delay] of [['hero',0],['about',4],['stack',8]]) {
+  const path=dir+name+'.svg'
+  const svg=fs.readFileSync(path,'utf8')
+  const height=Number(svg.match(/viewBox="0 0 860 (\d+)"/)[1])
+  const background=name==='hero' ? /<path [^>]*fill="#08080c"[^>]*\/>/ : /<rect [^>]*fill="url\(#bg\)"[^>]*\/>/
+  if (!background.test(svg)) throw Error('Missing panel background in '+name)
+  fs.writeFileSync(path,svg.replace(background,match=>match+glow(height,name==='hero'?19:15,delay)))
+}
