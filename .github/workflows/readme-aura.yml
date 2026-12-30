@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['readme.source.md']
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,7 +19,7 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes readme-aura@1.0.20 build
-      - run: node .github/alt-text.cjs
+      - run: node .github/profile.mjs
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

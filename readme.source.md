@@ -96,19 +96,19 @@
   </svg>
 
   <div style={{
-    position: 'absolute', left: 48, top: 52, width: 96, height: 96,
-    borderRadius: 48, background: 'linear-gradient(135deg, #6622ee, #0088ff)',
+    position: 'absolute', left: 42, top: 34, width: 132, height: 132,
+    borderRadius: 66, background: 'linear-gradient(135deg, #6622ee, #0088ff)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
   }}>
-    <img src={github?.user?.avatarUrl ?? 'https://github.com/shritej11.png'} width={88} height={88} style={{ borderRadius: 44 }} />
+    <img src="https://github.com/shritej11.png" width={124} height={124} style={{ borderRadius: 62 }} />
   </div>
 
-  <div style={{ display:'flex', flexDirection:'column', marginLeft:168, gap:8, zIndex: 10 }}>
+  <div style={{ display:'flex', flexDirection:'column', marginLeft:206, gap:8 }}>
     <div style={{ display:'flex', fontSize:44, fontWeight:800, color:'#ffffff', letterSpacing:'-1px', lineHeight:1 }}>
       Shritej Dhere
     </div>
     <div style={{ display:'flex', fontSize:20, color:'rgba(180,165,255,0.8)', fontWeight:400, letterSpacing:'0.3px' }}>
-      Software Developer  ·  Pune, India
+      <span style={{height:26}} />
     </div>
     <div style={{ display:'flex', gap:8, marginTop:6, flexWrap: 'wrap' }}>
       {['Java', 'Spring Boot', 'Python', 'React'].map(function(tag, i) {
@@ -125,59 +125,26 @@
 </div>
 ```
 
-I'm a Computer Engineering graduate in Pune building backend services and full-stack apps. I like working on problems where small errors add up, from duplicate payments to out-of-sync trading balances.
+[![Connect on LinkedIn](.github/assets/linkedin.svg)](https://www.linkedin.com/in/shritej-dhere/) [![Email Shritej](.github/assets/email.svg)](mailto:shritejdhere11@gmail.com) [![LeetCode](.github/assets/code.svg)](https://leetcode.com/u/shritej11/) [![Resume](.github/assets/resume.svg)](https://drive.google.com/file/d/1RgRlOtXco8NdQ_HcIYotJqzjFyfrzS2q/view?usp=sharing_eip_se_dm&ts=6b2e1454)
 
-**Open to backend and full-stack roles** · [Connect on LinkedIn](https://www.linkedin.com/in/shritej-dhere/) · [Browse my repositories](https://github.com/shritej11?tab=repositories)
+![About me — Computer Engineering graduate in Pune, India. I build APIs and full-stack apps. Open to backend and full-stack roles.](.github/assets/about.svg)
 
-## Selected projects
+## Technologies
 
-```aura width=860 height=105 link="https://github.com/shritej11/BankReconcile"
-<div style={{display:'flex', alignItems:'center', width:'100%', height:'100%', background:'linear-gradient(105deg,#101020,#18142c)', borderRadius:14, padding:'0 26px', fontFamily:'Inter'}}>
-  <div style={{display:'flex',color:'#b19afa',fontSize:21,fontWeight:700,marginRight:22}}>01</div>
-  <div style={{display:'flex', flexDirection:'column',gap:6,flexGrow:1}}>
-    <div style={{display:'flex',color:'white',fontSize:27,fontWeight:700}}>BankReconcile</div>
-    <div style={{display:'flex',color:'#c8c5de',fontSize:17}}>Java 21 · Spring Boot · PostgreSQL · Docker</div>
-  </div>
-  <div style={{display:'flex',color:'#b19afa',fontSize:17,marginRight:18}}>Payment reconciliation</div>
-  <svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 18L18 4M5 4H18V17" stroke="#b19afa" strokeWidth="2" fill="none"/></svg>
-</div>
-```
+![Backend — Java, Spring Boot, Python, FastAPI. Frontend — React, JavaScript, TypeScript, Tailwind CSS. Data — PostgreSQL, MongoDB, Redis. Tools — Git, Docker, Maven.](.github/assets/stack.svg)
 
-[**BankReconcile**](https://github.com/shritej11/BankReconcile) — I built a service that matches bank statements against payment gateway records and flags discrepancies. A hash map cut expected matching time from **O(n × m) to O(n + m)**. Reimporting a CSV or Excel file skips duplicates.
+## Featured projects
 
-```aura width=860 height=105 link="https://github.com/shritej11/Neurotrade"
-<div style={{display:'flex', alignItems:'center', width:'100%', height:'100%', background:'linear-gradient(105deg,#101020,#18142c)', borderRadius:14, padding:'0 26px', fontFamily:'Inter'}}>
-  <div style={{display:'flex',color:'#70d9ed',fontSize:21,fontWeight:700,marginRight:22}}>02</div>
-  <div style={{display:'flex', flexDirection:'column',gap:6,flexGrow:1}}>
-    <div style={{display:'flex',color:'white',fontSize:27,fontWeight:700}}>NeuroTrade AI</div>
-    <div style={{display:'flex',color:'#c8c5de',fontSize:17}}>Python · FastAPI · React · PostgreSQL</div>
-  </div>
-  <div style={{display:'flex',color:'#70d9ed',fontSize:17,marginRight:18}}>Paper trading</div>
-  <svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 18L18 4M5 4H18V17" stroke="#70d9ed" strokeWidth="2" fill="none"/></svg>
-</div>
-```
+[![BankReconcile — Matches bank statements with gateway payments in O(n + m) expected time and skips duplicate imports. Java, Spring Boot, PostgreSQL and Docker.](.github/assets/bank.svg)](https://github.com/shritej11/BankReconcile)
 
-[**NeuroTrade AI**](https://github.com/shritej11/Neurotrade) — I combined LSTM forecasts with FinBERT sentiment scores for **15 NSE stocks** and backtested four strategies over two years. Each simulated trade updates cash, holdings and trade history in one database transaction.
+[![NeuroTrade AI — Combines LSTM forecasts and FinBERT sentiment for 15 NSE stocks. Python, FastAPI, React and PostgreSQL.](.github/assets/trade.svg)](https://github.com/shritej11/Neurotrade)
 
-```aura width=860 height=105 link="https://github.com/shritej11/Food_Ordering_App"
-<div style={{display:'flex', alignItems:'center', width:'100%', height:'100%', background:'linear-gradient(105deg,#101020,#18142c)', borderRadius:14, padding:'0 26px', fontFamily:'Inter'}}>
-  <div style={{display:'flex',color:'#f2a6d2',fontSize:21,fontWeight:700,marginRight:22}}>03</div>
-  <div style={{display:'flex', flexDirection:'column',gap:6,flexGrow:1}}>
-    <div style={{display:'flex',color:'white',fontSize:27,fontWeight:700}}>Food Ordering App</div>
-    <div style={{display:'flex',color:'#c8c5de',fontSize:17}}>React · JavaScript · Tailwind CSS</div>
-  </div>
-  <div style={{display:'flex',color:'#f2a6d2',fontSize:17,marginRight:18}}>Live order tracking</div>
-  <svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 18L18 4M5 4H18V17" stroke="#f2a6d2" strokeWidth="2" fill="none"/></svg>
-</div>
-```
+[![Food Ordering App — Live menu changes, cart updates and order tracking. React, JavaScript and Tailwind CSS.](.github/assets/food.svg)](https://github.com/shritej11/Food_Ordering_App)
 
-[**Food Ordering App**](https://github.com/shritej11/Food_Ordering_App) — I built a responsive ordering app where customers can see live menu changes, edit their cart and track an order from the same interface.
+## GitHub activity
 
-## Tools I use
+[![Public repository statistics, language breakdown and contribution calendar](.github/assets/activity.svg)](https://github.com/shritej11?tab=repositories)
 
-| Area | Technologies |
-| --- | --- |
-| Backend | Java, Spring Boot, Spring Batch, Hibernate, Python, FastAPI |
-| Frontend | JavaScript, TypeScript, React, Next.js, Tailwind CSS |
-| Data | SQL, PostgreSQL, MongoDB, Redis |
-| Testing and delivery | JUnit, Mockito, Testcontainers, Git, Maven, Docker |
+**Open to backend and full-stack roles** · [shritejdhere11@gmail.com](mailto:shritejdhere11@gmail.com)
+
+![Decorative gradient wave](.github/assets/wave.svg)
