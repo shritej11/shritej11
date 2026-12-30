@@ -85,8 +85,9 @@ for (const [name,delay] of [['hero',0],['about',4],['stack',8]]) {
 }
 
 // An anchor without href prevents GitHub from linking decorative images to their files.
+let panelIndex = 0
 const panels = fs.readFileSync('README.md','utf8').replace(
   /^!\[([^\]]+)\]\(([^ )]+\.svg)(?: "[^"]*")?\)$/gm,
-  '<a><img src="$2" alt="$1"></a>'
+  (_, alt, src) => `<a name="panel-${++panelIndex}"><img src="${src}" alt="${alt}"></a>`
 )
 fs.writeFileSync('README.md', panels)
