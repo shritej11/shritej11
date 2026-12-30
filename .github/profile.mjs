@@ -32,9 +32,9 @@ fs.renameSync(dir+file,dir+'hero.svg')
 fs.writeFileSync('README.md',md.replace(file,'hero.svg').replace('readme-aura-component-0','Shritej Dhere | Backend, full-stack and Java developer'))
 
 for(const [id,label,symbol,color] of [['linkedin','LinkedIn','in',blue],['email','Email','&#64;',pink],['code','LeetCode','&lt;/&gt;','#ffbc66'],['resume','Resume','↓',violet]]){
- save(id,52,`<rect x="2" y="2" width="178" height="48" rx="14" stroke="${color}" stroke-opacity=".22" fill="none"/>${txt(24,33,18,symbol,color,700)}${txt(61,32,16,label,'white',700)}`,182)
+ save(id,44,`<rect x="2" y="2" width="156" height="40" rx="14" stroke="${color}" stroke-opacity=".22" fill="none"/>${txt(21,29,16,symbol,color,700)}${txt(52,28,14,label,'white',700)}`,160)
 }
-save('about',120,txt(28,37,21,'About me','white',700)+txt(28,71,17,'I’m a Computer Engineering graduate in Pune. I build APIs and full-stack apps',muted)+txt(28,96,17,'that reconcile payments, track trades and keep account balances in sync.',muted))
+save('about',104,txt(28,32,18,'About me','white',700)+txt(28,60,15,'I’m a software developer and Computer Engineering graduate based in Pune.',muted)+txt(28,83,15,'I enjoy working across the stack, from designing APIs to building user interfaces.',muted))
 const groups=[['Backend','java','spring','python','fastapi'],['Frontend','react','javascript','typescript','tailwindcss'],['Data','postgresql','mongodb','redis'],['Tools','git','docker','maven']]
 const labels=['Java','Spring Boot','Python','FastAPI','React','JavaScript','TypeScript','Tailwind','PostgreSQL','MongoDB','Redis','Git','Docker','Maven']
 const icons={}
@@ -44,44 +44,15 @@ await Promise.all(groups.flatMap(g=>g.slice(1)).map(async n=>{
 }))
 const icon=(n,x,y,s)=>`<image x="${x}" y="${y}" width="${s}" height="${s}" href="data:image/svg+xml;base64,${icons[n]}"/>`
 let k=0
-save('stack',292,groups.map(([title,...names],i)=>{
- let y=46+i*67
- return txt(28,y,18,title,violet,700)+names.map((n,j)=>icon(n,168+j*172,y-26,34)+txt(211+j*172,y,15,labels[k++])).join('')
+save('stack',244,groups.map(([title,...names],i)=>{
+ let y=40+i*55
+ return txt(28,y,16,title,violet,700)+names.map((n,j)=>icon(n,168+j*172,y-21,28)+txt(211+j*172,y,14,labels[k++])).join('')
 }).join(''))
 const cards=[
  ['bank','BankReconcile','Matches bank statements with gateway payments in O(n + m) expected time.','Repeat uploads skip duplicates. 50+ tests cover matching, sign-in and imports.',violet,['java','spring','postgresql','docker']],
  ['trade','NeuroTrade AI','Combines LSTM forecasts with FinBERT sentiment for 15 NSE stocks.','I backtested four strategies against two years of market data.',blue,['python','fastapi','react','postgresql']],
  ['food','Food Ordering App','Customers can follow live menu changes, edit their cart and track orders.','The React interface keeps cart totals in sync as quantities change.',pink,['react','javascript','tailwindcss']]
 ]
-cards.forEach(([id,title,a,b,c,tech],i)=>save(id,153,
- `<rect x="1" y="27" width="5" height="99" rx="2" fill="${c}"/>`+txt(27,49,19,'0'+(i+1),c,700)+txt(69,50,25,title,'white',700)+tech.map((n,j)=>icon(n,610+j*43,24,29)).join('')+txt(806,51,29,'↗',c)+txt(28,94,18,a)+txt(28,124,17,b,muted)))
+cards.forEach(([id,title,a,b,c,tech],i)=>save(id,125,
+ `<rect x="1" y="23" width="4" height="79" rx="2" fill="${c}"/>`+txt(27,41,15,'0'+(i+1),c,700)+txt(61,42,20,title,'white',700)+tech.map((n,j)=>icon(n,632+j*39,21,24)).join('')+txt(806,41,22,'↗',c)+txt(28,76,15,a)+txt(28,101,14,b,muted)))
 save('wave',64,`<style>@keyframes drift{to{transform:translateX(-430px)}}</style><g style="animation:drift 12s linear infinite">${[0,1,2].map(i=>`<path d="M0 ${23+i*8} ${ 'q107 -32 215 0 t215 0 '.repeat(3)}" stroke="url(#line)" stroke-width="3" opacity="${1-i*.3}" fill="none"/>`).join('')}</g>`)
-
-const repos=await (await get('https://api.github.com/users/shritej11/repos?per_page=100')).json()
-const langs={}
-for(const repo of repos.filter(r=>!r.fork && r.name!=='shritej11')){
- for(const [name,size] of Object.entries(await (await get(repo.languages_url)).json())) langs[name]=(langs[name]||0)+size
-}
-const html=await (await get('https://github.com/users/shritej11/contributions')).text()
-const days=[...html.matchAll(/data-date="([\d-]+)"[^>]*data-level="(\d)"/g)].sort((a,b)=>a[1].localeCompare(b[1]))
-const total=[...html.matchAll(/>([\d,]+) contributions? on /gi)].reduce((n,m)=>n+Number(m[1].replace(',','')),0)
-if(days.length<350 || !Object.keys(langs).length)throw Error('Incomplete GitHub data')
-const top=Object.entries(langs).sort((a,b)=>b[1]-a[1]).slice(0,3)
-const sum=Object.values(langs).reduce((a,b)=>a+b)
-let body=txt(30,43,20,'Public repositories',muted)+txt(30,91,37,repos.length,blue,700)+txt(260,43,20,'Active days',muted)+txt(260,91,37,days.filter(d=>+d[2]).length,violet,700)
-body+=txt(472,36,18,'Top languages by code size',muted)
-top.forEach(([name,n],i)=>{body+=txt(472,61+i*22,17,name)+txt(731,61+i*22,17,(100*n/sum).toFixed(1)+'%',blue)})
-body+=txt(30,158,21,total+' contributions in the last year','white',700)
-const colors=['#292746','#45388b','#7955dc','#ac87ff','#64dfff']
-const route=[]
-days.forEach((d,i)=>{
- const x=32+15*Math.floor(i/7),y=184+i%7*15
- body+=`<rect x="${x}" y="${y}" width="12" height="12" rx="3" fill="${colors[d[2]]}"/>`
- if(+d[2])route.push([x+6,y+6])
-})
-if(route.length>1){
- const path='M38 190 L'+route.map(p=>p.join(' ')).join(' L')+' L818 280'
- body+=`<style>@keyframes crawl{to{stroke-dashoffset:-1000}}</style><path d="${path}" fill="none" pathLength="1000" stroke="#77ffdc" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 982" style="animation:crawl 20s linear infinite"/>`
-}
-save('activity',310,body)
-console.log(total,top,days.length)
