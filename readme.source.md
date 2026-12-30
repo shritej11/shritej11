@@ -22,8 +22,4 @@
 
 ![About me — I’m a software developer and Computer Engineering graduate based in Pune. I enjoy working across the stack, from designing APIs to building user interfaces.](.github/assets/about.svg)
 
-#### Technologies
-
 ![Backend — Java, Spring Boot, Python, FastAPI. Frontend — React, JavaScript, TypeScript, Tailwind CSS. Data — PostgreSQL, MongoDB, Redis. Tools — Git, Docker, Maven.](.github/assets/stack.svg)
-
-**Open to backend and full-stack roles** · [shritejdhere11@gmail.com](mailto:shritejdhere11@gmail.com)
