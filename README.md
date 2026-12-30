@@ -22,7 +22,7 @@
 
     I backtested four trading strategies on two years of historical data. I compared returns, win rate, maximum drawdown and Sharpe ratio.
 
-    `Python` `FastAPI` `PostgreSQL` `React` `LSTM` `FinBERT`
+    Python FastAPI  PostgreSQL  React  LSTM  FinBERT
 
     ### [Food Ordering App ↗](https://github.com/shritej11/Food_Ordering_App)
 
