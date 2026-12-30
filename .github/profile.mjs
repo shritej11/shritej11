@@ -83,3 +83,10 @@ for (const [name,delay] of [['hero',0],['about',4],['stack',8]]) {
   fs.writeFileSync('README.md',fs.readFileSync('README.md','utf8').replace(path,published))
   fs.unlinkSync(path)
 }
+
+// An anchor without href prevents GitHub from linking decorative images to their files.
+const panels = fs.readFileSync('README.md','utf8').replace(
+  /^!\[([^\]]+)\]\(([^ )]+\.svg)(?: "[^"]*")?\)$/gm,
+  '<a><img src="$2" alt="$1"></a>'
+)
+fs.writeFileSync('README.md', panels)

@@ -1,4 +1,4 @@
-```aura width=860 height=178 link="https://github.com/shritej11?tab=repositories"
+```aura width=860 height=178
 <div style={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center',width:'100%',height:'100%',background:'#08080c',border:'1px solid #28203e',borderRadius:20,fontFamily:'Inter'}}>
   <span style={{fontSize:29,fontWeight:700,color:'white'}}>Shritej Dhere</span>
       <span style={{marginTop:4,fontSize:15,color:'#a0a0b8'}}>Backend &amp; Full Stack Developer</span>
