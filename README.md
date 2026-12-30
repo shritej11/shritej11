@@ -1,16 +1,48 @@
-<h1 align="center">Hi 👋, I'm Shritej Dhere</h1>
-<h3 align="center">Computer Engineering graduate building Java and Spring Boot applications, REST APIs and React interfaces. Interested in backend engineering, database systems and financial technology.</h3>
+    <img src="./profile.svg" width="100%" alt="Shritej Dhere — Software Developer · Java and Spring Boot" />
 
+    [LinkedIn](https://www.linkedin.com/in/shritej-dhere/)  ·  [Explore my repositories](https://github.com/shritej11?tab=repositories)  ·  **Open to backend and full-stack roles**
 
+    I'm a Computer Engineering graduate based in Pune. I build REST APIs with **Java and Spring Boot**, connect machine learning models to web apps with **Python and FastAPI**, and design interfaces in **React**.
 
-<h3 align="left">Connect with me:</h3>
-<p align="left">
-<a href="https://linkedin.com/in/shritej-dhere" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/linked-in-alt.svg" alt="shritej-dhere" height="30" width="40" /></a>
-</p>
+    I'm especially interested in how financial systems handle duplicate payments, keep account balances consistent and make transaction data easier to understand.
 
-<h3 align="left">Languages and Tools:</h3>
-<p align="left"> <a href="https://babeljs.io/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/babeljs/babeljs-icon.svg" alt="babel" width="40" height="40"/> </a> <a href="https://www.cprogramming.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" alt="c" width="40" height="40"/> </a> <a href="https://www.w3schools.com/cpp/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="cplusplus" width="40" height="40"/> </a> <a href="https://www.w3schools.com/css/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="css3" width="40" height="40"/> </a> <a href="https://git-scm.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="git" width="40" height="40"/> </a> <a href="https://www.w3.org/html/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="html5" width="40" height="40"/> </a> <a href="https://www.java.com" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="java" width="40" height="40"/> </a> <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="javascript" width="40" height="40"/> </a> <a href="https://www.mysql.com/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" alt="mysql" width="40" height="40"/> </a> <a href="https://reactjs.org/" target="_blank" rel="noreferrer"> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="react" width="40" height="40"/> </a> <a href="https://tailwindcss.com/" target="_blank" rel="noreferrer"> <img src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" alt="tailwind" width="40" height="40"/> </a> </p>
+    ## Selected projects
 
-<p><img align="center" src="https://github-readme-stats.vercel.app/api/top-langs?username=shritej11&show_icons=true&locale=en&layout=compact" alt="shritej11" /></p>
+    ### [BankReconcile ↗](https://github.com/shritej11/BankReconcile)
 
-<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=shritej11&" alt="shritej11" /></p>
+    I built a service that matches bank statements against payment gateway records and flags discrepancies for review. Indexing transactions in a hash map reduced the expected matching time from **O(n × m) to O(n + m)**.
+
+    The import pipeline prevents duplicate transactions when users upload the same CSV or Excel file twice. **50+ automated tests** cover matching, authentication and transaction processing.
+
+    `Java 21` `Spring Boot` `Spring Batch` `PostgreSQL` `React` `Docker`
+
+    ### [NeuroTrade AI ↗](https://github.com/shritej11/Neurotrade)
+
+    I combined LSTM price forecasts with FinBERT sentiment analysis to generate trading signals for **15 NSE stocks**. The paper-trading engine updates wallet balances, holdings and trade history in a single database transaction.
+
+    I backtested four trading strategies on two years of historical data. I compared returns, win rate, maximum drawdown and Sharpe ratio.
+
+    `Python` `FastAPI` `PostgreSQL` `React` `LSTM` `FinBERT`
+
+    ### [Food Ordering App ↗](https://github.com/shritej11/Food_Ordering_App)
+
+    I built a responsive ordering interface with live menu updates and order tracking. React keeps the cart in sync as users add or remove items.
+
+    `React` `JavaScript` `Tailwind CSS`
+
+    ## Tech stack
+
+    | Area | Technologies |
+    | :--- | :--- |
+    | **Languages** | Java, Python, JavaScript, TypeScript, SQL |
+    | **Backend** | Spring Boot, Spring Data JPA, Hibernate, Spring Batch, FastAPI, REST APIs |
+    | **Authentication** | Spring Security, JWT, Google OAuth, 2FA |
+    | **Frontend** | React.js, Next.js, Redux, HTML5, CSS3, Tailwind CSS |
+    | **Databases & caching** | PostgreSQL, MongoDB, Redis |
+    | **AI & machine learning** | Generative AI, LLMs, RAG, MCP, LSTM, FinBERT |
+    | **Testing** | JUnit, Mockito, Testcontainers, Postman |
+    | **Developer tools** | Git, GitHub, Docker, Maven, GitHub Copilot |
+
+    ## Let's connect
+
+    Interested in my work or hiring for a backend or full-stack role? [Reach out on LinkedIn ↗](https://www.linkedin.com/in/shritej-dhere/)
