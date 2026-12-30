@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 24
       - run: npx --yes readme-aura@1.0.20 build
+      - run: npm ci --prefix .github --ignore-scripts
       - run: node .github/profile.mjs
       - run: |
           git config user.name 'github-actions[bot]'
