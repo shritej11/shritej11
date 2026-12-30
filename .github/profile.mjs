@@ -48,11 +48,4 @@ save('stack',244,groups.map(([title,...names],i)=>{
  let y=40+i*55
  return txt(28,y,16,title,violet,700)+names.map((n,j)=>icon(n,168+j*172,y-21,28)+txt(211+j*172,y,14,labels[k++])).join('')
 }).join(''))
-const cards=[
- ['bank','BankReconcile','Matches bank statements with gateway payments in O(n + m) expected time.','Repeat uploads skip duplicates. 50+ tests cover matching, sign-in and imports.',violet,['java','spring','postgresql','docker']],
- ['trade','NeuroTrade AI','Combines LSTM forecasts with FinBERT sentiment for 15 NSE stocks.','I backtested four strategies against two years of market data.',blue,['python','fastapi','react','postgresql']],
- ['food','Food Ordering App','Customers can follow live menu changes, edit their cart and track orders.','The React interface keeps cart totals in sync as quantities change.',pink,['react','javascript','tailwindcss']]
-]
-cards.forEach(([id,title,a,b,c,tech],i)=>save(id,125,
- `<rect x="1" y="23" width="4" height="79" rx="2" fill="${c}"/>`+txt(27,41,15,'0'+(i+1),c,700)+txt(61,42,20,title,'white',700)+tech.map((n,j)=>icon(n,632+j*39,21,24)).join('')+txt(806,41,22,'↗',c)+txt(28,76,15,a)+txt(28,101,14,b,muted)))
 save('wave',64,`<style>@keyframes drift{to{transform:translateX(-430px)}}</style><g style="animation:drift 12s linear infinite">${[0,1,2].map(i=>`<path d="M0 ${23+i*8} ${ 'q107 -32 215 0 t215 0 '.repeat(3)}" stroke="url(#line)" stroke-width="3" opacity="${1-i*.3}" fill="none"/>`).join('')}</g>`)

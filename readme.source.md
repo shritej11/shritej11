@@ -21,14 +21,6 @@
 
 ![Backend — Java, Spring Boot, Python, FastAPI. Frontend — React, JavaScript, TypeScript, Tailwind CSS. Data — PostgreSQL, MongoDB, Redis. Tools — Git, Docker, Maven.](.github/assets/stack.svg)
 
-#### Featured projects
-
-[![BankReconcile — Matches bank statements with gateway payments in O(n + m) expected time and skips duplicate imports. Java, Spring Boot, PostgreSQL and Docker.](.github/assets/bank.svg)](https://github.com/shritej11/BankReconcile)
-
-[![NeuroTrade AI — Combines LSTM forecasts and FinBERT sentiment for 15 NSE stocks. Python, FastAPI, React and PostgreSQL.](.github/assets/trade.svg)](https://github.com/shritej11/Neurotrade)
-
-[![Food Ordering App — Live menu changes, cart updates and order tracking. React, JavaScript and Tailwind CSS.](.github/assets/food.svg)](https://github.com/shritej11/Food_Ordering_App)
-
 **Open to backend and full-stack roles** · [shritejdhere11@gmail.com](mailto:shritejdhere11@gmail.com)
 
 ![Decorative gradient wave](.github/assets/wave.svg)
