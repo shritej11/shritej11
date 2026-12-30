@@ -18,9 +18,9 @@ function txt(x,y,size,value,color='white',weight=400) {
   if (path.getBoundingBox().x2>846) throw Error('Text overflow '+text)
   return `<path fill="${color}" d="${path.toPathData(2)}"/>`
 }
-const defs=`<defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#08080c"/><stop offset="1" stop-color="#0d0c15"/></linearGradient><linearGradient id="line"><stop stop-color="#9454ff"/><stop offset="1" stop-color="#32cdff"/></linearGradient></defs>`
+const defs=`<defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#08080c"/><stop offset="1" stop-color="#0d0c15"/></linearGradient></defs>`
 function save(name,h,body,w=860){
- fs.writeFileSync(dir+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}<style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>${name==='wave'?'':`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="url(#bg)" stroke="#29233b"/>`}${body}</svg>`)
+ fs.writeFileSync(dir+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}<style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="url(#bg)" stroke="#29233b"/>${body}</svg>`)
 }
 async function get(url,headers={}){
  const r=await fetch(url,{headers,signal:AbortSignal.timeout(20000)})
@@ -49,7 +49,6 @@ save('stack',244,groups.map(([title,...names],i)=>{
  let y=40+i*55
  return txt(28,y,16,title,violet,700)+names.map((n,j)=>icon(n,168+j*172,y-21,28)+txt(211+j*172,y,14,labels[k++])).join('')
 }).join(''))
-save('wave',64,`<style>@keyframes drift{to{transform:translateX(-430px)}}</style><g style="animation:drift 12s linear infinite">${[0,1,2].map(i=>`<path d="M0 ${23+i*8} ${ 'q107 -32 215 0 t215 0 '.repeat(3)}" stroke="url(#line)" stroke-width="3" opacity="${1-i*.3}" fill="none"/>`).join('')}</g>`)
 
 function glow(height, radius, delay) {
   return `<defs>

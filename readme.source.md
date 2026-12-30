@@ -13,7 +13,12 @@
 </div>
 ```
 
-[![Connect on LinkedIn](.github/assets/linkedin.svg)](https://www.linkedin.com/in/shritej-dhere/) [![Email Shritej via Gmail](.github/assets/email.svg)](https://mail.google.com/mail/?view=cm&fs=1&to=shritejdhere11%40gmail.com) [![LeetCode](.github/assets/code.svg)](https://leetcode.com/u/shritej11/) [![Resume](.github/assets/resume.svg)](https://drive.google.com/file/d/1RgRlOtXco8NdQ_HcIYotJqzjFyfrzS2q/view?usp=sharing_eip_se_dm&ts=6b2e1454)
+<p align="center">
+  <a href="https://www.linkedin.com/in/shritej-dhere/"><img src=".github/assets/linkedin.svg" alt="Connect on LinkedIn" width="160"></a>
+  <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=shritejdhere11%40gmail.com"><img src=".github/assets/email.svg" alt="Email Shritej via Gmail" width="160"></a>
+  <a href="https://leetcode.com/u/shritej11/"><img src=".github/assets/code.svg" alt="LeetCode" width="160"></a>
+  <a href="https://drive.google.com/file/d/1RgRlOtXco8NdQ_HcIYotJqzjFyfrzS2q/view?usp=sharing_eip_se_dm&amp;ts=6b2e1454"><img src=".github/assets/resume.svg" alt="Resume" width="160"></a>
+</p>
 
 ![About me — I’m a software developer and Computer Engineering graduate based in Pune. I enjoy working across the stack, from designing APIs to building user interfaces.](.github/assets/about.svg)
 
@@ -22,5 +27,3 @@
 ![Backend — Java, Spring Boot, Python, FastAPI. Frontend — React, JavaScript, TypeScript, Tailwind CSS. Data — PostgreSQL, MongoDB, Redis. Tools — Git, Docker, Maven.](.github/assets/stack.svg)
 
 **Open to backend and full-stack roles** · [shritejdhere11@gmail.com](mailto:shritejdhere11@gmail.com)
-
-![Decorative gradient wave](.github/assets/wave.svg)
