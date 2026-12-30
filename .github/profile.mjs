@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 const dir = '.github/assets/'
 import opentype from 'opentype.js'
@@ -53,15 +54,15 @@ save('wave',64,`<style>@keyframes drift{to{transform:translateX(-430px)}}</style
 function glow(height, radius, delay) {
   return `<defs>
     <clipPath id="panel"><rect x="1" y="1" width="858" height="${height-2}" rx="${radius}"/></clipPath>
-    <radialGradient id="iris"><stop stop-color="#863dff" stop-opacity=".56"/><stop offset="1" stop-color="#5222ff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="azure"><stop stop-color="#197cff" stop-opacity=".48"/><stop offset="1" stop-color="#274eff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="iris"><stop stop-color="#863dff" stop-opacity=".68"/><stop offset="1" stop-color="#5222ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="azure"><stop stop-color="#197cff" stop-opacity=".6"/><stop offset="1" stop-color="#274eff" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
-    @keyframes violetDrift {to {transform:translate(355px,-14px)}}
-    @keyframes blueDrift {to {transform:translate(-310px,10px)}}
+    @keyframes violetDrift {to {transform:translate(495px,-14px)}}
+    @keyframes blueDrift {to {transform:translate(-430px,10px)}}
     @media (prefers-reduced-motion:no-preference) {
-      .iris {animation:violetDrift 10s ease-in-out -${delay}s infinite alternate}
-      .azure {animation:blueDrift 13s ease-in-out -${delay+2}s infinite alternate}
+      .iris {animation:violetDrift 4s ease-in-out -${delay}s infinite alternate}
+      .azure {animation:blueDrift 5s ease-in-out -${delay+2}s infinite alternate}
     }
   </style>
   <g clip-path="url(#panel)">
@@ -76,5 +77,10 @@ for (const [name,delay] of [['hero',0],['about',4],['stack',8]]) {
   const height=Number(svg.match(/viewBox="0 0 860 (\d+)"/)[1])
   const background=name==='hero' ? /<path [^>]*fill="#08080c"[^>]*\/>/ : /<rect [^>]*fill="url\(#bg\)"[^>]*\/>/
   if (!background.test(svg)) throw Error('Missing panel background in '+name)
-  fs.writeFileSync(path,svg.replace(background,match=>match+glow(height,name==='hero'?19:15,delay)))
+  const animated=svg.replace(background,match=>match+glow(height,name==='hero'?19:15,delay))
+  const version=createHash('sha256').update(animated).digest('hex').slice(0,10)
+  const published=dir+name+'-'+version+'.svg'
+  fs.writeFileSync(published,animated)
+  fs.writeFileSync('README.md',fs.readFileSync('README.md','utf8').replace(path,published))
+  fs.unlinkSync(path)
 }

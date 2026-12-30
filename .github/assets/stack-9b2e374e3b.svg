@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="244" viewBox="0 0 860 244"><defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#08080c"/><stop offset="1" stop-color="#0d0c15"/></linearGradient><linearGradient id="line"><stop stop-color="#9454ff"/><stop offset="1" stop-color="#32cdff"/></linearGradient></defs><style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect x="1" y="1" width="858" height="242" rx="16" fill="url(#bg)" stroke="#29233b"/><defs>
     <clipPath id="panel"><rect x="1" y="1" width="858" height="242" rx="15"/></clipPath>
-    <radialGradient id="iris"><stop stop-color="#863dff" stop-opacity=".56"/><stop offset="1" stop-color="#5222ff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="azure"><stop stop-color="#197cff" stop-opacity=".48"/><stop offset="1" stop-color="#274eff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="iris"><stop stop-color="#863dff" stop-opacity=".68"/><stop offset="1" stop-color="#5222ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="azure"><stop stop-color="#197cff" stop-opacity=".6"/><stop offset="1" stop-color="#274eff" stop-opacity="0"/></radialGradient>
   </defs>
   <style>
-    @keyframes violetDrift {to {transform:translate(355px,-14px)}}
-    @keyframes blueDrift {to {transform:translate(-310px,10px)}}
+    @keyframes violetDrift {to {transform:translate(495px,-14px)}}
+    @keyframes blueDrift {to {transform:translate(-430px,10px)}}
     @media (prefers-reduced-motion:no-preference) {
-      .iris {animation:violetDrift 10s ease-in-out -8s infinite alternate}
-      .azure {animation:blueDrift 13s ease-in-out -10s infinite alternate}
+      .iris {animation:violetDrift 4s ease-in-out -8s infinite alternate}
+      .azure {animation:blueDrift 5s ease-in-out -10s infinite alternate}
     }
   </style>
   <g clip-path="url(#panel)">
